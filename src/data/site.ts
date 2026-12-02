@@ -11,6 +11,8 @@ export const site = {
   githubLabel: "github.com/afthdev",
   linkedin: "https://www.linkedin.com/in/akbar-alfatih",
   linkedinLabel: "linkedin.com/in/akbar-alfatih",
+  cvUrl:
+    "https://drive.google.com/file/d/1_CUm7wPVdn8thTYfTa2FoGFjGmhC6Z3i/view?usp=sharing",
   location: "Jakarta, Indonesia",
   availability: "Open to new opportunities",
 } as const;

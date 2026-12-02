@@ -115,16 +115,3 @@
     animation-delay: 350ms;
   }
 }
-
-@media print {
-  :root {
-    --bg: #ffffff;
-    --fg: #000000;
-    --muted: #444444;
-    --line: #cccccc;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-}

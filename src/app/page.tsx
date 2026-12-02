@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ExperienceItem from "@/components/ExperienceItem";
 import Reveal from "@/components/Reveal";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -68,7 +67,9 @@ export default function Home() {
               ))}
             </nav>
             <a
-              href="/cv"
+              href={site.cvUrl}
+              target="_blank"
+              rel="noreferrer"
               className="rounded-full border border-line px-3 py-1.5 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted transition-colors hover:border-accent hover:text-accent"
             >
               CV
@@ -351,9 +352,14 @@ export default function Home() {
           <div className="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted sm:px-10">
             <span>© 2026 {site.name}</span>
             <span className="flex items-center gap-4">
-              <Link href="/cv" className="hover:text-fg">
+              <a
+                href={site.cvUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-fg"
+              >
                 Résumé
-              </Link>
+              </a>
               <span>Built with Next.js</span>
             </span>
           </div>
