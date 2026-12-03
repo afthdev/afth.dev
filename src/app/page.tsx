@@ -305,12 +305,6 @@ export default function Home() {
               Currently open to mobile roles and freelance work. The fastest way
               to reach me is email.
             </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="group mt-8 inline-block font-display text-[clamp(1.35rem,4vw,2.25rem)] tracking-tight decoration-accent/40 underline-offset-[0.4rem] transition-colors hover:text-accent hover:underline"
-            >
-              {site.email}
-            </a>
 
             <ul className="mt-12 divide-y divide-line border-t border-line sm:max-w-xl">
               {[
@@ -351,17 +345,14 @@ export default function Home() {
         <footer className="border-t border-line">
           <div className="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted sm:px-10">
             <span>© 2026 {site.name}</span>
-            <span className="flex items-center gap-4">
-              <a
-                href={site.cvUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-fg"
-              >
-                Résumé
-              </a>
-              <span>Built with Next.js</span>
-            </span>
+            <a
+              href={site.cvUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-fg"
+            >
+              Résumé
+            </a>
           </div>
         </footer>
       </main>
