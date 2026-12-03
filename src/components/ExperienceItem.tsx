@@ -32,10 +32,10 @@ export default function ExperienceItem({ role }: { role: Role }) {
         )}
       </p>
 
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{lead}</p>
+      <p className="mt-4 text-sm leading-relaxed text-muted">{lead}</p>
 
       {visible.length > 0 && (
-        <ul className="mt-3 max-w-2xl space-y-2">
+        <ul className="mt-3 space-y-2">
           {visible.map((bullet) => (
             <li
               key={bullet}

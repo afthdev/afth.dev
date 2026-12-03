@@ -26,9 +26,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="border-t border-line">
-      <div className="mx-auto max-w-[78rem] px-6 sm:px-10">
-        <div className="grid gap-10 py-16 sm:grid-cols-[9rem_1fr] sm:gap-14 sm:py-24">
+    <section id={id} className="relative before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0">
+      <div className="mx-auto max-w-[60rem] px-6 sm:px-10">
+        <div className="grid gap-8 py-16 sm:grid-cols-[8rem_1fr] sm:gap-12 sm:py-24">
           <div className="sm:sticky sm:top-28 sm:self-start">
             <span className="font-mono text-[0.6875rem] tracking-[0.16em] uppercase text-muted">
               {index} — {title}
@@ -45,7 +45,7 @@ export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[78rem] items-center justify-between px-6 sm:px-10">
+        <div className="mx-auto flex h-16 max-w-[60rem] items-center justify-between px-6 sm:px-10">
           <a href="#top" className="group flex items-center gap-2.5">
             <span className="grid h-7 w-7 place-items-center rounded-full border border-line font-mono text-[0.625rem] tracking-tight transition-colors group-hover:border-accent group-hover:text-accent">
               {site.initials}
@@ -80,8 +80,8 @@ export default function Home() {
 
       <main id="top">
         {/* hero */}
-        <div className="mx-auto max-w-[78rem] px-6 sm:px-10">
-          <section className="pt-20 pb-16 sm:pt-28 sm:pb-24">
+        <div className="mx-auto max-w-[60rem] px-6 sm:px-10">
+          <section className="pt-20 pb-14 sm:pt-28 sm:pb-20">
             <div className="rise">
               <Reveal>
                 <div className="flex items-center gap-2.5 font-mono text-[0.6875rem] tracking-[0.16em] uppercase text-muted">
@@ -144,27 +144,30 @@ export default function Home() {
         </div>
 
         {/* stats */}
-        <div className="border-t border-line">
-          <div className="mx-auto max-w-[78rem] px-6 sm:px-10">
-            <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="bg-bg px-1 py-8 sm:px-4">
-                  <Reveal>
-                    <dt className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
-                      {stat.label}
-                    </dt>
-                    <dd className="mt-2 font-display text-3xl tracking-tight sm:text-4xl">
-                      {stat.value}
-                    </dd>
-                  </Reveal>
-                </div>
-              ))}
-            </dl>
+        <div className="relative before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0">
+          <div className="mx-auto max-w-[60rem] px-6 sm:px-10">
+            <div className="grid gap-8 py-10 sm:grid-cols-[8rem_1fr] sm:gap-12">
+              <div className="hidden sm:block" />
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="border-t border-line pt-4">
+                    <Reveal>
+                      <dt className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
+                        {stat.label}
+                      </dt>
+                      <dd className="mt-2 font-display text-3xl tracking-tight">
+                        {stat.value}
+                      </dd>
+                    </Reveal>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
 
         <Section id="about" index="01" title="About">
-          <div className="max-w-2xl space-y-5 text-[1.0625rem] leading-[1.75] text-fg/85">
+          <div className="space-y-5 text-[1.0625rem] leading-[1.75] text-fg/85">
             {about.map((paragraph) => (
               <Reveal key={paragraph.slice(0, 24)}>
                 <p>{paragraph}</p>
@@ -174,7 +177,7 @@ export default function Home() {
         </Section>
 
         <Section id="skills" index="02" title="Skills">
-          <div className="max-w-3xl divide-y divide-line">
+          <div className="divide-y divide-line">
             {skills.map((group) => (
               <Reveal
                 key={group.label}
@@ -211,7 +214,7 @@ export default function Home() {
             {projects.map((project) => (
               <div
                 key={project.name}
-                className="group bg-bg p-7 transition-colors hover:bg-fg/[0.02] sm:p-8"
+                className="group bg-bg py-7 transition-colors hover:bg-fg/[0.02] sm:p-8"
               >
                 <Reveal>
                   <div className="flex items-baseline justify-between gap-4">
@@ -245,7 +248,7 @@ export default function Home() {
         </Section>
 
         <Section id="education" index="05" title="Education">
-          <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
+          <div className="space-y-12">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6">
                 <h3 className="text-[1.0625rem] font-medium tracking-tight">
@@ -276,7 +279,7 @@ export default function Home() {
               <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
                 Certifications & achievements
               </p>
-              <ul className="mt-4 divide-y divide-line">
+              <ul className="mt-4 divide-y divide-line border-t border-line">
                 {certifications.map((cert) => (
                   <li
                     key={cert.name}
@@ -294,55 +297,8 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="contact" index="06" title="Contact">
-          <Reveal>
-            <h2 className="max-w-2xl font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.05] tracking-[-0.01em]">
-              Let&apos;s build something{" "}
-              <span className="italic text-muted">worth shipping.</span>
-            </h2>
-            <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-muted">
-              Currently open to mobile roles and freelance work. The fastest way
-              to reach me is email.
-            </p>
-
-            <ul className="mt-12 divide-y divide-line border-t border-line sm:max-w-xl">
-              {[
-                { label: "GitHub", value: site.githubLabel, href: site.github },
-                {
-                  label: "LinkedIn",
-                  value: site.linkedinLabel,
-                  href: site.linkedin,
-                },
-                {
-                  label: "Email",
-                  value: site.email,
-                  href: `mailto:${site.email}`,
-                },
-              ].map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={
-                      link.href.startsWith("mailto:") ? undefined : "_blank"
-                    }
-                    rel="noreferrer"
-                    className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
-                  >
-                    <span className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
-                      {link.label}
-                    </span>
-                    <span className="text-sm text-fg/85 decoration-accent/40 underline-offset-4 group-hover:text-accent group-hover:underline">
-                      {link.value}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Section>
-
-        <footer className="border-t border-line">
-          <div className="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted sm:px-10">
+        <footer className="relative before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0">
+          <div className="mx-auto flex max-w-[60rem] flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted sm:px-10">
             <span>© 2026 {site.name}</span>
             <Link href="/cv" className="hover:text-fg">
               Résumé
