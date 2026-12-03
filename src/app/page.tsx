@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ExperienceItem from "@/components/ExperienceItem";
 import Reveal from "@/components/Reveal";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -66,14 +67,12 @@ export default function Home() {
                 </a>
               ))}
             </nav>
-            <a
-              href={site.cvUrl}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/cv"
               className="rounded-full border border-line px-3 py-1.5 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted transition-colors hover:border-accent hover:text-accent"
             >
               CV
-            </a>
+            </Link>
             <ThemeToggle />
           </div>
         </div>
@@ -345,14 +344,9 @@ export default function Home() {
         <footer className="border-t border-line">
           <div className="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted sm:px-10">
             <span>© 2026 {site.name}</span>
-            <a
-              href={site.cvUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-fg"
-            >
+            <Link href="/cv" className="hover:text-fg">
               Résumé
-            </a>
+            </Link>
           </div>
         </footer>
       </main>
