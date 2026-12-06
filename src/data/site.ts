@@ -269,6 +269,44 @@ export const featuredProjects: FeaturedProject[] = [
     previewAlt: "Memo-It web app preview showing the Daily Brain Training challenge, 6-category circuit cards, and score tracker",
     tags: ["PWA", "Brain Training", "Charts", "Streaks"],
   },
+  {
+    slug: "humanitor",
+    name: "Humanitor",
+    url: "https://humanitor.vercel.app/",
+    domain: "humanitor.vercel.app",
+    year: "2026",
+    category: "3D Interactive Anatomy Atlas",
+    summary: "Interactive 3D human anatomy atlas with male and female models, multi-layer filters, and linked symptoms.",
+    description:
+      "Installable Progressive Web App for exploring 77 anatomical structures and 45 linked symptoms across 10 toggleable body layers. Includes camera orientation presets, vital sign animation, instant search, dark mode, and English/Indonesian localization.",
+    highlights: [
+      "Interactive 3D male and female models with Front, Back, Side, and vital sign controls",
+      "Multi-layer presets across Full Body, Skeleton, Organs, Muscular, Nervous, and Vessels",
+      "Searchable directory of 77 anatomy entries and 45 symptoms with EN/ID bilingual support",
+    ],
+    previewImage: "/projects/humanitor.png",
+    previewAlt: "Humanitor web app preview showing the interactive 3D human anatomy model, layer presets, and searchable anatomy directory",
+    tags: ["3D Atlas", "PWA", "Anatomy", "Bilingual"],
+  },
+  {
+    slug: "langlen",
+    name: "LangLen",
+    url: "https://langlen.vercel.app/",
+    domain: "langlen.vercel.app",
+    year: "2026",
+    category: "Language Learning PWA",
+    summary: "Playful, offline-ready language learning PWA for Japanese and English with daily streaks and bite-sized lessons.",
+    description:
+      "Game-like Progressive Web App built around a four-stage Zero-to-Hero mastery roadmap. Combines interactive Hiragana/Katakana drills, Word Blitz speed practice, illustrated story chapters, daily XP goals, streak freezes, and audio pronunciation.",
+    highlights: [
+      "Structured Zero-to-Hero roadmap with 4 stages, 6 units, and bite-sized XP lessons",
+      "Japanese and English tracks featuring Kana alphabets, Word Blitz, and Story chapters",
+      "Daily Hiragana Spark warm-up, streak freezes, hearts system, and offline PWA support",
+    ],
+    previewImage: "/projects/langlen.png",
+    previewAlt: "LangLen web app preview showing the Japanese Zero-to-Hero learning roadmap, daily XP tracker, and lesson units",
+    tags: ["PWA", "EdTech", "Japanese & English", "Gamified"],
+  },
 ];
 
 export const projects: ArchiveProject[] = [
