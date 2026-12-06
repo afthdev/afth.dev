@@ -250,6 +250,25 @@ export const featuredProjects: FeaturedProject[] = [
     previewAlt: "ILCode web app preview showing the interactive JavaScript editor, Git terminal, and lesson metrics",
     tags: ["Next.js", "JavaScript", "Python", "Git"],
   },
+  {
+    slug: "memo-it",
+    name: "Memo-It",
+    url: "https://memo-it-indol.vercel.app/",
+    domain: "memo-it-indol.vercel.app",
+    year: "2026",
+    category: "Daily Brain Training PWA",
+    summary: "Daily brain training PWA with 12 cognitive mini-games across six mental domains.",
+    description:
+      "Installable Progressive Web App featuring curated 6-category daily circuits and free-play drills across Memory, Math, Focus, Logic, Speed, and Language—complete with daily score charts, streak tracking, and theme & audio controls.",
+    highlights: [
+      "12 focused cognitive games spanning Memory, Math, Focus, Logic, Speed, and Language",
+      "Curated 6-game daily circuit with streak tracking and Total Brain Score progress",
+      "Interactive Daily Score by Category charts (Bars & Lines) with 7D, 14D, and 30D views",
+    ],
+    previewImage: "/projects/memo-it.png",
+    previewAlt: "Memo-It web app preview showing the Daily Brain Training challenge, 6-category circuit cards, and score tracker",
+    tags: ["PWA", "Brain Training", "Charts", "Streaks"],
+  },
 ];
 
 export const projects: ArchiveProject[] = [
