@@ -1,82 +1,22 @@
-import Link from "next/link";
 import ExperienceItem from "@/components/ExperienceItem";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
-import ThemeToggle from "@/components/ThemeToggle";
+import Section from "@/components/Section";
 import {
   about,
   certifications,
   education,
   experience,
-  nav,
-  projects,
   site,
   skills,
   stats,
 } from "@/data/site";
 
-function Section({
-  id,
-  index,
-  title,
-  children,
-}: {
-  id: string;
-  index: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="relative before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0">
-      <div className="mx-auto max-w-[60rem] px-6 sm:px-10">
-        <div className="grid gap-8 py-16 sm:grid-cols-[8rem_1fr] sm:gap-12 sm:py-24">
-          <div className="sm:sticky sm:top-28 sm:self-start">
-            <span className="font-mono text-[0.6875rem] tracking-[0.16em] uppercase text-muted">
-              {index} — {title}
-            </span>
-          </div>
-          <div className="min-w-0">{children}</div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[60rem] items-center justify-between px-6 sm:px-10">
-          <a href="#top" className="group flex items-center gap-2.5">
-            <span className="grid h-7 w-7 place-items-center rounded-full border border-line font-mono text-[0.625rem] tracking-tight transition-colors group-hover:border-accent group-hover:text-accent">
-              {site.initials}
-            </span>
-            <span className="text-sm font-medium tracking-tight">
-              {site.shortName}
-            </span>
-          </a>
-
-          <div className="flex items-center gap-1 sm:gap-2">
-            <nav className="hidden items-center gap-1 sm:flex">
-              {nav.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-full px-3 py-1.5 text-[0.8125rem] text-muted transition-colors hover:bg-fg/5 hover:text-fg"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <Link
-              href="/cv"
-              className="rounded-full border border-line px-3 py-1.5 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted transition-colors hover:border-accent hover:text-accent"
-            >
-              CV
-            </Link>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <Header active="home" />
 
       <main id="top">
         {/* hero */}
@@ -206,45 +146,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="projects" index="04" title="Projects">
-          <div className="grid gap-px bg-line sm:grid-cols-2">
-            {projects.map((project) => (
-              <div
-                key={project.name}
-                className="group bg-bg py-7 transition-colors hover:bg-fg/[0.02] sm:p-8"
-              >
-                <Reveal>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="text-lg font-medium tracking-tight">
-                      {project.name}
-                    </h3>
-                    <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted">
-                      {project.year}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[0.8125rem] text-accent">
-                    {project.role}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted">
-                    {project.description}
-                  </p>
-                  <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
-                    {project.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted/70"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="education" index="05" title="Education">
+        <Section id="education" index="04" title="Education">
           <div className="space-y-12">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6">
@@ -294,14 +196,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <footer className="relative before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0">
-          <div className="mx-auto flex max-w-[60rem] flex-wrap items-center justify-between gap-3 px-6 py-8 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted sm:px-10">
-            <span>© 2026 {site.name}</span>
-            <Link href="/cv" className="hover:text-fg">
-              Résumé
-            </Link>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   );

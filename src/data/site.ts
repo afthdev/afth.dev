@@ -150,7 +150,109 @@ export const experience: Role[] = [
   },
 ];
 
-export const projects = [
+export type FeaturedProject = {
+  slug: string;
+  name: string;
+  url: string;
+  domain: string;
+  year: string;
+  category: string;
+  summary: string;
+  description: string;
+  highlights: string[];
+  previewImage: string;
+  previewAlt: string;
+  tags: string[];
+};
+
+export type ArchiveProject = {
+  name: string;
+  year: string;
+  role: string;
+  description: string;
+  tags: string[];
+};
+
+export const featuredProjects: FeaturedProject[] = [
+  {
+    slug: "playrubik",
+    name: "PlayRubik",
+    url: "https://rubik-solver-xi.vercel.app/",
+    domain: "rubik-solver-xi.vercel.app",
+    year: "2026",
+    category: "3D Interactive Web App",
+    summary: "Mobile-first 3D Rubik's Cube scanner, solver, and speedcubing timer.",
+    description:
+      "Interactive 3D cube simulator supporting 2×2 through 5×5 puzzles. Features camera OCR sticker scanning or manual face painting, scramble and twist controls, and step-by-step 3D solving guidance.",
+    highlights: [
+      "Supports 2×2, 3×3, 4×4, and 5×5 cube sizes",
+      "Camera OCR face scanning and manual sticker input",
+      "Interactive 3D cube inspection with Scramble & Twist controls",
+    ],
+    previewImage: "/projects/playrubik.png",
+    previewAlt: "PlayRubik web app preview showing an interactive 3D Rubik's Cube and 2x2 to 5x5 scanner controls",
+    tags: ["React", "3D Cube", "Camera OCR", "Solver"],
+  },
+  {
+    slug: "mlbbpedia",
+    name: "MLBBpedia",
+    url: "https://mlbbpedia-rose.vercel.app/",
+    domain: "mlbbpedia-rose.vercel.app",
+    year: "2026",
+    category: "Offline-Ready PWA",
+    summary: "Minimalist Mobile Legends: Bang Bang companion for meta, builds, and counters.",
+    description:
+      "Installable Progressive Web App built for fast match prep. Tracks live Mythic meta rankings by win, pick, and ban rates alongside hero skill guides, a draft counter-pick lab, equipment builds, and patch diffs.",
+    highlights: [
+      "Meta & Tier list with Win, Pick, and Ban rate sorting",
+      "Counter Lab for instant draft matchup insights",
+      "Hero guides, item builds, and patch note diffs offline",
+    ],
+    previewImage: "/projects/mlbbpedia.png",
+    previewAlt: "MLBBpedia web app preview showing Mobile Legends hero tier rankings, win rates, and Counter Lab",
+    tags: ["React", "PWA", "Meta Analytics", "Offline"],
+  },
+  {
+    slug: "catscan",
+    name: "CATscan",
+    url: "https://catscan-xi.vercel.app/",
+    domain: "catscan-xi.vercel.app",
+    year: "2026",
+    category: "AI Vision Web App",
+    summary: "Browser-based cat breed and coat identifier with a personal library.",
+    description:
+      "Camera and photo upload identifier that recognizes cat breeds and coat types in seconds using client-side ML inference, letting users save spotted cats into a personal collection.",
+    highlights: [
+      "Instant identification from live camera or uploaded photos",
+      "Detects both cat breed and coat pattern",
+      "Personal saved library stored right in the browser",
+    ],
+    previewImage: "/projects/catscan.png",
+    previewAlt: "CATscan web app preview showing camera and photo upload controls for cat breed identification",
+    tags: ["React", "Computer Vision", "WebAssembly", "Camera"],
+  },
+  {
+    slug: "ilcode",
+    name: "ILCode",
+    url: "https://il-code.vercel.app/",
+    domain: "il-code.vercel.app",
+    year: "2026",
+    category: "Interactive Learning Platform",
+    summary: "Learn JavaScript, Python, and Git by typing in a live browser sandbox.",
+    description:
+      "Hands-on coding platform with 52 lessons and 63 exercises across JavaScript, Python, and Git. Pairs a real code editor and Git terminal with automated in-browser checks—zero setup or account required.",
+    highlights: [
+      "Live code editor for JavaScript and Python exercises",
+      "Interactive Git terminal with commit and status checks",
+      "Sandboxed in-browser runner with local progress tracking",
+    ],
+    previewImage: "/projects/ilcode.png",
+    previewAlt: "ILCode web app preview showing the interactive JavaScript editor, Git terminal, and lesson metrics",
+    tags: ["Next.js", "JavaScript", "Python", "Git"],
+  },
+];
+
+export const projects: ArchiveProject[] = [
   {
     name: "AquaBreeding",
     year: "2023",
@@ -214,8 +316,8 @@ export const certifications = [
 ];
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Work", href: "#work" },
-  { label: "Projects", href: "#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Work", href: "/#work" },
+  { label: "Project", href: "/project" },
 ];
