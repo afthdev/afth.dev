@@ -307,6 +307,25 @@ export const featuredProjects: FeaturedProject[] = [
     previewAlt: "LangLen web app preview showing the Japanese Zero-to-Hero learning roadmap, daily XP tracker, and lesson units",
     tags: ["PWA", "EdTech", "Japanese & English", "Gamified"],
   },
+  {
+    slug: "futura",
+    name: "Futura",
+    url: "https://futura-sable.vercel.app/",
+    domain: "futura-sable.vercel.app",
+    year: "2026",
+    category: "Wedding Planner PWA",
+    summary: "Pixelated minimalist wedding planner PWA with countdown, checklist, calendar, budget, and vendor tracking.",
+    description:
+      "Offline-ready Progressive Web App that pairs a customizable animated pixel art wedding scene with practical planning tools. Keeps wedding countdowns, starter checklist packs, schedule events, multi-currency budget caps, and vendor follow-ups organized locally with backup support.",
+    highlights: [
+      "Customizable animated pixel art couple scene with four selectable backdrops and live D-Day countdown",
+      "Starter checklist packs with due dates and priority filters alongside an interactive event calendar",
+      "Multi-currency budget cap & deposit tracker, vendor status directory, and offline-first local storage",
+    ],
+    previewImage: "/projects/futura.png",
+    previewAlt: "Futura web app preview showing the animated pixel art wedding countdown hero, checklist and budget cards, and navigation bar",
+    tags: ["PWA", "Pixel Art", "Wedding Planner", "Offline-First"],
+  },
 ];
 
 export const projects: ArchiveProject[] = [
