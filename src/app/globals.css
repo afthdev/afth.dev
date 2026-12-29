@@ -115,3 +115,33 @@
     animation-delay: 350ms;
   }
 }
+
+@keyframes experience-flash {
+  0% {
+    background-color: color-mix(in srgb, var(--accent) 11%, transparent);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  70% {
+    background-color: color-mix(in srgb, var(--accent) 5%, transparent);
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 2px 0 0 transparent;
+  }
+}
+
+.experience-highlight .experience-card::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -1rem;
+  border-radius: 0.875rem;
+  pointer-events: none;
+  animation: experience-flash 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-highlight .experience-card::before {
+    animation: none;
+  }
+}

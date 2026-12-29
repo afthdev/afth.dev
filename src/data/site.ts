@@ -15,9 +15,19 @@ export const site = {
   availability: "Open to new opportunities",
 } as const;
 
+export type TechStack = "flutter" | "react-native" | "react";
+
+export type StatDetailLink = {
+  label: string;
+  href: string;
+};
+
 export type StatDetailItem = {
   name: string;
+  href?: string;
+  links?: StatDetailLink[];
   meta?: string;
+  tech?: TechStack;
 };
 
 export type StatItem = {
@@ -41,12 +51,39 @@ export const stats: StatItem[] = [
     popover: {
       heading: "Shipped to production",
       items: [
-        { name: "Raya Apps", meta: "Flutter · Bank Raya" },
-        { name: "WTRGo Mobile", meta: "React Native · Waskita" },
-        { name: "Asset Tools Mobile", meta: "Flutter · Toyota" },
-        { name: "Propertree, RoastKuy & GetHome", meta: "Flutter" },
-        { name: "Jualanku, Bisatopup & Berbagi.link", meta: "Flutter" },
-        { name: "AMSKu & E-SAROPS", meta: "React · Web" },
+        {
+          name: "Raya Apps",
+          href: "#exp-bank-raya",
+          tech: "flutter",
+        },
+        {
+          name: "WTRGo Mobile",
+          href: "#exp-waskita",
+          tech: "react-native",
+        },
+        {
+          name: "Asset Tools Mobile",
+          href: "#exp-amanah-karya",
+          tech: "flutter",
+        },
+        {
+          name: "Propertree, RoastKuy & GetHome",
+          href: "#exp-propertree",
+          tech: "flutter",
+        },
+        {
+          name: "Jualanku, Bisatopup & Berbagi.link",
+          href: "#exp-amanah-karya",
+          tech: "flutter",
+        },
+        {
+          name: "AMSKu & E-SAROPS",
+          links: [
+            { label: "AMSKu", href: "#exp-karya-tetangga-tuku" },
+            { label: "E-SAROPS", href: "#exp-damkar-dki" },
+          ],
+          tech: "react",
+        },
       ],
       footer: {
         label: "Plus 8 live web apps",
@@ -125,6 +162,7 @@ export const skills = [
 ];
 
 export type Role = {
+  id: string;
   company: string;
   title: string;
   period: string;
@@ -134,6 +172,7 @@ export type Role = {
 
 export const experience: Role[] = [
   {
+    id: "exp-bank-raya",
     company: "PT Bank Raya Indonesia Tbk",
     title: "Mobile Developer",
     period: "Apr 2024 — Present",
@@ -151,6 +190,7 @@ export const experience: Role[] = [
     ],
   },
   {
+    id: "exp-karya-tetangga-tuku",
     company: "PT Karya Tetangga Tuku",
     title: "Lead Frontend Developer — Freelance",
     period: "Nov 2025 — Mar 2026",
@@ -162,6 +202,7 @@ export const experience: Role[] = [
     ],
   },
   {
+    id: "exp-damkar-dki",
     company: "Dinas Pemadam Kebakaran DKI Jakarta",
     title: "Frontend Developer",
     period: "Apr 2024 — Dec 2024",
@@ -171,6 +212,7 @@ export const experience: Role[] = [
     ],
   },
   {
+    id: "exp-propertree",
     company: "PT Propertree Investa Cendekia",
     title: "Mobile Developer",
     period: "Dec 2023 — Apr 2024",
@@ -181,6 +223,7 @@ export const experience: Role[] = [
     ],
   },
   {
+    id: "exp-waskita",
     company: "PT Waskita Toll Road",
     title: "Mobile Developer — Freelance",
     period: "Dec 2022 — May 2023",
@@ -191,6 +234,7 @@ export const experience: Role[] = [
     ],
   },
   {
+    id: "exp-nurul-fikri",
     company: "PT Nurul Fikri Cipta Inovasi",
     title: "Mobile Developer Mentor",
     period: "Aug 2022 — Dec 2022",
@@ -201,6 +245,7 @@ export const experience: Role[] = [
     ],
   },
   {
+    id: "exp-amanah-karya",
     company: "PT Amanah Karya Indonesia",
     title: "Mobile Developer",
     period: "Apr 2022 — Jan 2023",
