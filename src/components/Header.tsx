@@ -56,6 +56,13 @@ export default function Header({
           </Link>
 
           <Link
+            href="/#play"
+            className="rounded-full border border-line px-3 py-1.5 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted transition-colors hover:border-accent hover:text-accent sm:hidden"
+          >
+            Play
+          </Link>
+
+          <Link
             href="/cv"
             className="rounded-full border border-line px-3 py-1.5 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted transition-colors hover:border-accent hover:text-accent"
           >

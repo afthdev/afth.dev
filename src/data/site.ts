@@ -257,17 +257,19 @@ export const featuredProjects: FeaturedProject[] = [
     domain: "memo-it-indol.vercel.app",
     year: "2026",
     category: "Daily Brain Training PWA",
-    summary: "Daily brain training PWA with 12 cognitive mini-games across six mental domains.",
+    summary:
+      "Editorial minimalist daily brain training PWA with 12 animated vector mini-games across six cognitive domains.",
     description:
-      "Installable Progressive Web App featuring curated 6-category daily circuits and free-play drills across Memory, Math, Focus, Logic, Speed, and Language—complete with daily score charts, streak tracking, and theme & audio controls.",
+      "Redesigned Progressive Web App pairing warm editorial typography with bespoke animated vector game artwork across Memory, Math, Focus, Logic, Speed, and Language. Features curated 6-game daily circuits, interactive radar and trend charts, tactile feedback, synthesized sound cues, and WCAG AA light & dark themes.",
     highlights: [
-      "12 focused cognitive games spanning Memory, Math, Focus, Logic, Speed, and Language",
-      "Curated 6-game daily circuit with streak tracking and Total Brain Score progress",
-      "Interactive Daily Score by Category charts (Bars & Lines) with 7D, 14D, and 30D views",
+      "12 cognitive mini-games with custom animated geometric vector artwork and tactile interaction",
+      "Curated 6-category daily circuit with visual constellation tracker, streaks, and Total Brain Score",
+      "Interactive Radar & Daily Category charts (7D, 14D, 30D) with full offline PWA support",
     ],
     previewImage: "/projects/memo-it.png",
-    previewAlt: "Memo-It web app preview showing the Daily Brain Training challenge, 6-category circuit cards, and score tracker",
-    tags: ["PWA", "Brain Training", "Charts", "Streaks"],
+    previewAlt:
+      "Memo-It web app preview showing the redesigned warm editorial Today's Mind Workout hero, daily constellation, and animated vector game cards",
+    tags: ["PWA", "Editorial UI", "Vector Games", "Charts"],
   },
   {
     slug: "humanitor",
@@ -276,17 +278,19 @@ export const featuredProjects: FeaturedProject[] = [
     domain: "humanitor.vercel.app",
     year: "2026",
     category: "3D Interactive Anatomy Atlas",
-    summary: "Interactive 3D human anatomy atlas with male and female models, multi-layer filters, and linked symptoms.",
+    summary:
+      "Lifelike interactive 3D human anatomy atlas with sculpted male/female models, living physiological animations, and linked symptoms.",
     description:
-      "Installable Progressive Web App for exploring 77 anatomical structures and 45 linked symptoms across 10 toggleable body layers. Includes camera orientation presets, vital sign animation, instant search, dark mode, and English/Indonesian localization.",
+      "Installable Progressive Web App for exploring 77 anatomical structures and 45 linked symptoms across 10 body layers. Upgraded with procedural human skin micro-textures, sculpted facial landmarks, blinking eyelids, synchronized chest/diaphragm breathing, animated hemodynamic blood flow & neural impulses, and a live Rest/Active ECG vitals telemetry HUD.",
     highlights: [
-      "Interactive 3D male and female models with Front, Back, Side, and vital sign controls",
-      "Multi-layer presets across Full Body, Skeleton, Organs, Muscular, Nervous, and Vessels",
-      "Searchable directory of 77 anatomy entries and 45 symptoms with EN/ID bilingual support",
+      "Sculpted 3D male and female human models with realistic Surface view, micro-textured skin, blinking eyes, and soft studio shadows",
+      "Live physiological animations — cardiac lub-dub, lung/diaphragm/ribcage breathing, arterial & venous blood flow, and neural impulses",
+      "Real-time ECG Vitals HUD (Rest 72 BPM / Active 118 BPM), 7 layer presets, and bilingual EN/ID directory",
     ],
     previewImage: "/projects/humanitor.png",
-    previewAlt: "Humanitor web app preview showing the interactive 3D human anatomy model, layer presets, and searchable anatomy directory",
-    tags: ["3D Atlas", "PWA", "Anatomy", "Bilingual"],
+    previewAlt:
+      "Humanitor web app preview showing the upgraded realistic 3D human model on an architectural studio pedestal, live ECG vitals HUD, and searchable anatomy directory",
+    tags: ["Three.js 3D", "Live Vitals", "PWA", "Bilingual"],
   },
   {
     slug: "langlen",
@@ -295,17 +299,19 @@ export const featuredProjects: FeaturedProject[] = [
     domain: "langlen.vercel.app",
     year: "2026",
     category: "Language Learning PWA",
-    summary: "Playful, offline-ready language learning PWA for Japanese and English with daily streaks and bite-sized lessons.",
+    summary:
+      "Interactive, animation-rich language learning PWA for Japanese and English with cultural vector art, Kana tracing, and 3D flashcards.",
     description:
-      "Game-like Progressive Web App built around a four-stage Zero-to-Hero mastery roadmap. Combines interactive Hiragana/Katakana drills, Word Blitz speed practice, illustrated story chapters, daily XP goals, streak freezes, and audio pronunciation.",
+      "Playful Zero-to-Hero language PWA starring Lenny the animated raccoon mascot. Brings Japanese and English learning to life with animated cultural panoramas, custom unit & story chapter vector postcards, an interactive Hiragana/Katakana calligraphy tracing canvas, 3D flip flashcards, Word Blitz, and audio pronunciation.",
     highlights: [
-      "Structured Zero-to-Hero roadmap with 4 stages, 6 units, and bite-sized XP lessons",
-      "Japanese and English tracks featuring Kana alphabets, Word Blitz, and Story chapters",
-      "Daily Hiragana Spark warm-up, streak freezes, hearts system, and offline PWA support",
+      "Animated cultural vector panoramas, bespoke unit emblems, and 12 illustrated Story chapter postcards",
+      "Interactive tappable Lenny mascot with live bilingual pep-talks, plus reactive combo & XP feedback",
+      "Hands-on Hiragana/Katakana calligraphy tracing pad, 3D flip-card phrasebook, and offline PWA support",
     ],
     previewImage: "/projects/langlen.png",
-    previewAlt: "LangLen web app preview showing the Japanese Zero-to-Hero learning roadmap, daily XP tracker, and lesson units",
-    tags: ["PWA", "EdTech", "Japanese & English", "Gamified"],
+    previewAlt:
+      "LangLen web app preview showing the animated Japanese Mt. Fuji and Torii panorama, interactive Lenny raccoon mascot, Zero-to-Hero roadmap, and illustrated lesson units",
+    tags: ["PWA", "Animated Vectors", "Kana Tracing", "EdTech"],
   },
   {
     slug: "futura",
@@ -396,4 +402,5 @@ export const nav = [
   { label: "Skills", href: "/#skills" },
   { label: "Work", href: "/#work" },
   { label: "Project", href: "/project" },
+  { label: "Play", href: "/#play" },
 ];

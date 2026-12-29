@@ -1,8 +1,10 @@
+import Link from "next/link";
 import ExperienceItem from "@/components/ExperienceItem";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
+import TetrisLounge from "@/components/TetrisLounge";
 import {
   about,
   certifications,
@@ -60,6 +62,19 @@ export default function Home() {
                     className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
                   >
                     Get in touch
+                  </a>
+                  <Link
+                    href="/project"
+                    className="rounded-full border border-line px-4 py-2.5 text-sm text-fg/85 transition-colors hover:border-fg/30 hover:text-fg"
+                  >
+                    Projects ↗
+                  </Link>
+                  <a
+                    href="#play"
+                    className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-muted transition-colors hover:border-accent/60 hover:text-accent"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    Bored? Play Tetris
                   </a>
                   <a
                     href={site.github}
@@ -213,6 +228,16 @@ export default function Home() {
                 ))}
               </ul>
             </div>
+          </div>
+        </Section>
+
+        <Section id="play" index="05" title="Breakroom">
+          <div className="space-y-4">
+            <p className="max-w-lg text-sm leading-relaxed text-muted">
+              Just visiting or taking a break between portfolio tabs? Stack a few
+              lines right here — supports keyboard, mouse, and touch controls.
+            </p>
+            <TetrisLounge />
           </div>
         </Section>
 
