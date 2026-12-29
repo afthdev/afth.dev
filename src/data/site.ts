@@ -2,10 +2,10 @@ export const site = {
   name: "Akbar Maulana Alfatih",
   shortName: "Akbar Alfatih",
   initials: "AA",
-  role: "Mobile Developer",
-  title: "Mobile Developer  |  Flutter · React Native · Kotlin · Swift",
+  role: "Software Engineer",
+  title: "Software Engineer  |  Mobile · Flutter · React Native · Kotlin · Swift",
   blurb:
-    "I build production iOS and Android apps for banking, fintech, and government — four years of shipping Flutter and React Native at scale, with security and detail baked in.",
+    "Software engineer focused on mobile app development — four years building production iOS and Android apps for banking, fintech, and government with security and reliability baked in.",
   email: "akbarma2002@gmail.com",
   github: "https://github.com/afthdev",
   githubLabel: "github.com/afthdev",
@@ -15,15 +15,61 @@ export const site = {
   availability: "Open to new opportunities",
 } as const;
 
-export const stats = [
-  { value: "4+", label: "Years shipping mobile" },
-  { value: "12+", label: "Apps in production" },
-  { value: "3", label: "Sectors: banking, fintech, gov" },
-  { value: "30+", label: "Developers mentored" },
-] as const;
+export type StatDetailItem = {
+  name: string;
+  meta?: string;
+};
+
+export type StatItem = {
+  value: string;
+  label: string;
+  popover?: {
+    heading: string;
+    items: StatDetailItem[];
+    footer?: {
+      label: string;
+      href?: string;
+    };
+  };
+};
+
+export const stats: StatItem[] = [
+  { value: "4+", label: "Years of experience" },
+  {
+    value: "12+",
+    label: "Apps in production",
+    popover: {
+      heading: "Shipped to production",
+      items: [
+        { name: "Raya Apps", meta: "Flutter · Bank Raya" },
+        { name: "WTRGo Mobile", meta: "React Native · Waskita" },
+        { name: "Asset Tools Mobile", meta: "Flutter · Toyota" },
+        { name: "Propertree, RoastKuy & GetHome", meta: "Flutter" },
+        { name: "Jualanku, Bisatopup & Berbagi.link", meta: "Flutter" },
+        { name: "AMSKu & E-SAROPS", meta: "React · Web" },
+      ],
+      footer: {
+        label: "Plus 8 live web apps",
+        href: "/project",
+      },
+    },
+  },
+  {
+    value: "3",
+    label: "Sectors",
+    popover: {
+      heading: "Core industries",
+      items: [
+        { name: "Banking", meta: "PT Bank Raya Indonesia Tbk" },
+        { name: "Fintech", meta: "Propertree · Bisatopup" },
+        { name: "Government", meta: "Damkar DKI Jakarta" },
+      ],
+    },
+  },
+];
 
 export const about = [
-  "I'm a mobile developer based in Jakarta. For the last four years I've been shipping production iOS and Android apps, mostly in Flutter and React Native, for clients where the app carries real money and real data — a national bank, a fintech, a provincial fire service.",
+  "I'm a software engineer based in Jakarta, specializing in mobile app development. Over the last four years I've built and shipped production iOS and Android apps in Flutter and React Native — plus React web platforms when the product calls for it — for a national bank, fintech teams, retail operations, and government agencies.",
   "On Raya Apps at Bank Raya I own core authentication — biometric login, PIN management, OTP, and shortcut payment login — plus the security layer around it: VIDA facial recognition, emulator detection, and FraudShield device-level fraud checks. That work taught me the part of mobile that doesn't show up in screenshots: token refresh that survives, error handling that doesn't scare users, and flows that fail closed.",
   "I care about code that other people can pick up. I've led code reviews, mentored 30+ students through Kampus Merdeka, and architected BLoC/Cubit and Redux setups that stayed modular after the first sprint. I work in Scrum, in Jira, next to PMs, designers, backend engineers, and QA.",
 ];
@@ -31,11 +77,26 @@ export const about = [
 export const skills = [
   {
     label: "Languages & Frameworks",
-    items: ["Dart", "JavaScript", "Flutter", "React Native", "Kotlin", "Swift", "ReactJS"],
+    items: [
+      "Dart",
+      "JavaScript",
+      "Flutter",
+      "React Native",
+      "Kotlin",
+      "Swift",
+      "ReactJS",
+    ],
   },
   {
     label: "State Management",
-    items: ["BLoC / Cubit", "Stacked", "GetX", "Provider", "React Redux", "Zustand"],
+    items: [
+      "BLoC / Cubit",
+      "Stacked",
+      "GetX",
+      "Provider",
+      "React Redux",
+      "Zustand",
+    ],
   },
   {
     label: "Mobile & DevOps",
@@ -181,7 +242,8 @@ export const featuredProjects: FeaturedProject[] = [
     domain: "rubik-solver-xi.vercel.app",
     year: "2026",
     category: "3D Interactive Web App",
-    summary: "Mobile-first 3D Rubik's Cube scanner, solver, and speedcubing timer.",
+    summary:
+      "Mobile-first 3D Rubik's Cube scanner, solver, and speedcubing timer.",
     description:
       "Interactive 3D cube simulator supporting 2×2 through 5×5 puzzles. Features camera OCR sticker scanning or manual face painting, scramble and twist controls, and step-by-step 3D solving guidance.",
     highlights: [
@@ -190,7 +252,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Interactive 3D cube inspection with Scramble & Twist controls",
     ],
     previewImage: "/projects/playrubik.png",
-    previewAlt: "PlayRubik web app preview showing an interactive 3D Rubik's Cube and 2x2 to 5x5 scanner controls",
+    previewAlt:
+      "PlayRubik web app preview showing an interactive 3D Rubik's Cube and 2x2 to 5x5 scanner controls",
     tags: ["React", "3D Cube", "Camera OCR", "Solver"],
   },
   {
@@ -199,8 +262,9 @@ export const featuredProjects: FeaturedProject[] = [
     url: "https://emaskuid.vercel.app/",
     domain: "emaskuid.vercel.app",
     year: "2026",
-    category: "Gold Savings & Price Tracker PWA",
-    summary: "Indonesian gold savings portfolio tracker and multi-store price comparison PWA.",
+    category: "Gold Savings & Price Tracker",
+    summary:
+      "Indonesian gold savings portfolio tracker and multi-store price comparison.",
     description:
       "Mobile-first Progressive Web App for tracking personal gold holdings, profit/loss, and average buy cost alongside live buy and buyback price comparisons across Indonesian gold retailers—plus curated market news.",
     highlights: [
@@ -209,8 +273,9 @@ export const featuredProjects: FeaturedProject[] = [
       "Store watchlist, privacy balance toggle, and curated gold market news feed",
     ],
     previewImage: "/projects/emaskuid.png",
-    previewAlt: "EmasKu.id web app preview showing the gold savings balance card, quick actions, and store watchlist",
-    tags: ["PWA", "FinTech", "Price Tracker", "Portfolio"],
+    previewAlt:
+      "EmasKu.id web app preview showing the gold savings balance card, quick actions, and store watchlist",
+    tags: ["Web App", "FinTech", "Price Tracker", "Portfolio"],
   },
   {
     slug: "catscan",
@@ -219,7 +284,8 @@ export const featuredProjects: FeaturedProject[] = [
     domain: "catscan-xi.vercel.app",
     year: "2026",
     category: "AI Vision Web App",
-    summary: "Browser-based cat breed and coat identifier with a personal library.",
+    summary:
+      "Browser-based cat breed and coat identifier with a personal library.",
     description:
       "Camera and photo upload identifier that recognizes cat breeds and coat types in seconds using client-side ML inference, letting users save spotted cats into a personal collection.",
     highlights: [
@@ -228,7 +294,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Personal saved library stored right in the browser",
     ],
     previewImage: "/projects/catscan.png",
-    previewAlt: "CATscan web app preview showing camera and photo upload controls for cat breed identification",
+    previewAlt:
+      "CATscan web app preview showing camera and photo upload controls for cat breed identification",
     tags: ["React", "Computer Vision", "WebAssembly", "Camera"],
   },
   {
@@ -238,7 +305,8 @@ export const featuredProjects: FeaturedProject[] = [
     domain: "il-code.vercel.app",
     year: "2026",
     category: "Interactive Learning Platform",
-    summary: "Learn JavaScript, Python, and Git by typing in a live browser sandbox.",
+    summary:
+      "Learn JavaScript, Python, and Git by typing in a live browser sandbox.",
     description:
       "Hands-on coding platform with 52 lessons and 63 exercises across JavaScript, Python, and Git. Pairs a real code editor and Git terminal with automated in-browser checks—zero setup or account required.",
     highlights: [
@@ -247,7 +315,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Sandboxed in-browser runner with local progress tracking",
     ],
     previewImage: "/projects/ilcode.png",
-    previewAlt: "ILCode web app preview showing the interactive JavaScript editor, Git terminal, and lesson metrics",
+    previewAlt:
+      "ILCode web app preview showing the interactive JavaScript editor, Git terminal, and lesson metrics",
     tags: ["Next.js", "JavaScript", "Python", "Git"],
   },
   {
@@ -256,20 +325,20 @@ export const featuredProjects: FeaturedProject[] = [
     url: "https://memo-it-indol.vercel.app/",
     domain: "memo-it-indol.vercel.app",
     year: "2026",
-    category: "Daily Brain Training PWA",
+    category: "Daily Brain Training",
     summary:
-      "Editorial minimalist daily brain training PWA with 12 animated vector mini-games across six cognitive domains.",
+      "Editorial minimalist daily brain training with 12 animated vector mini-games across six cognitive domains.",
     description:
       "Redesigned Progressive Web App pairing warm editorial typography with bespoke animated vector game artwork across Memory, Math, Focus, Logic, Speed, and Language. Features curated 6-game daily circuits, interactive radar and trend charts, tactile feedback, synthesized sound cues, and WCAG AA light & dark themes.",
     highlights: [
       "12 cognitive mini-games with custom animated geometric vector artwork and tactile interaction",
       "Curated 6-category daily circuit with visual constellation tracker, streaks, and Total Brain Score",
-      "Interactive Radar & Daily Category charts (7D, 14D, 30D) with full offline PWA support",
+      "Interactive Radar & Daily Category charts (7D, 14D, 30D) with full offline support",
     ],
     previewImage: "/projects/memo-it.png",
     previewAlt:
       "Memo-It web app preview showing the redesigned warm editorial Today's Mind Workout hero, daily constellation, and animated vector game cards",
-    tags: ["PWA", "Editorial UI", "Vector Games", "Charts"],
+    tags: ["Web App", "Editorial UI", "Vector Games", "Charts"],
   },
   {
     slug: "humanitor",
@@ -290,7 +359,7 @@ export const featuredProjects: FeaturedProject[] = [
     previewImage: "/projects/humanitor.png",
     previewAlt:
       "Humanitor web app preview showing the anatomically realistic 3D human ecorché model with striated muscles, detailed organs, live ECG vitals HUD, and searchable anatomy directory",
-    tags: ["Three.js 3D", "Live Vitals", "PWA", "Bilingual"],
+    tags: ["Three.js 3D", "Live Vitals", "Web App", "Bilingual"],
   },
   {
     slug: "langlen",
@@ -298,20 +367,20 @@ export const featuredProjects: FeaturedProject[] = [
     url: "https://langlen.vercel.app/",
     domain: "langlen.vercel.app",
     year: "2026",
-    category: "Language Learning PWA",
+    category: "Language Learning",
     summary:
-      "Interactive, animation-rich language learning PWA for Japanese and English with cultural vector art, Kana tracing, and 3D flashcards.",
+      "Interactive, animation-rich language learning for Japanese and English with cultural vector art, Kana tracing, and 3D flashcards.",
     description:
-      "Playful Zero-to-Hero language PWA starring Lenny the animated raccoon mascot. Brings Japanese and English learning to life with animated cultural panoramas, custom unit & story chapter vector postcards, an interactive Hiragana/Katakana calligraphy tracing canvas, 3D flip flashcards, Word Blitz, and audio pronunciation.",
+      "Playful Zero-to-Hero language starring Lenny the animated raccoon mascot. Brings Japanese and English learning to life with animated cultural panoramas, custom unit & story chapter vector postcards, an interactive Hiragana/Katakana calligraphy tracing canvas, 3D flip flashcards, Word Blitz, and audio pronunciation.",
     highlights: [
       "Animated cultural vector panoramas, bespoke unit emblems, and 12 illustrated Story chapter postcards",
       "Interactive tappable Lenny mascot with live bilingual pep-talks, plus reactive combo & XP feedback",
-      "Hands-on Hiragana/Katakana calligraphy tracing pad, 3D flip-card phrasebook, and offline PWA support",
+      "Hands-on Hiragana/Katakana calligraphy tracing pad, 3D flip-card phrasebook, and offline support",
     ],
     previewImage: "/projects/langlen.png",
     previewAlt:
       "LangLen web app preview showing the animated Japanese Mt. Fuji and Torii panorama, interactive Lenny raccoon mascot, Zero-to-Hero roadmap, and illustrated lesson units",
-    tags: ["PWA", "Animated Vectors", "Kana Tracing", "EdTech"],
+    tags: ["Web App", "Animated Vectors", "Kana Tracing", "EdTech"],
   },
   {
     slug: "futura",
@@ -319,8 +388,9 @@ export const featuredProjects: FeaturedProject[] = [
     url: "https://futura-sable.vercel.app/",
     domain: "futura-sable.vercel.app",
     year: "2026",
-    category: "Wedding Planner PWA",
-    summary: "Pixelated minimalist wedding planner PWA with countdown, checklist, calendar, budget, and vendor tracking.",
+    category: "Wedding Planner",
+    summary:
+      "Pixelated minimalist wedding planner with countdown, checklist, calendar, budget, and vendor tracking.",
     description:
       "Offline-ready Progressive Web App that pairs a customizable animated pixel art wedding scene with practical planning tools. Keeps wedding countdowns, starter checklist packs, schedule events, multi-currency budget caps, and vendor follow-ups organized locally with backup support.",
     highlights: [
@@ -329,8 +399,9 @@ export const featuredProjects: FeaturedProject[] = [
       "Multi-currency budget cap & deposit tracker, vendor status directory, and offline-first local storage",
     ],
     previewImage: "/projects/futura.png",
-    previewAlt: "Futura web app preview showing the animated pixel art wedding countdown hero, checklist and budget cards, and navigation bar",
-    tags: ["PWA", "Pixel Art", "Wedding Planner", "Offline-First"],
+    previewAlt:
+      "Futura web app preview showing the animated pixel art wedding countdown hero, checklist and budget cards, and navigation bar",
+    tags: ["Web App", "Pixel Art", "Wedding Planner", "Offline-First"],
   },
 ];
 

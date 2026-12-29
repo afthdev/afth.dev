@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   description: site.blurb,
   keywords: [
     "Akbar Maulana Alfatih",
+    "Software Engineer",
+    "Mobile Software Engineer",
     "Mobile Developer",
     "Flutter Developer",
     "React Native Developer",

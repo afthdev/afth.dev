@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
+import StatsStrip from "@/components/StatsStrip";
 import {
   about,
   certifications,
@@ -104,24 +105,7 @@ export default function Home() {
         </div>
 
         {/* stats */}
-        <div className="relative before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0">
-          <div className="mx-auto max-w-[60rem] px-6 sm:px-10">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="border-t border-line pt-4">
-                  <Reveal>
-                    <dt className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
-                      {stat.label}
-                    </dt>
-                    <dd className="mt-2 font-display text-3xl tracking-tight">
-                      {stat.value}
-                    </dd>
-                  </Reveal>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+        <StatsStrip items={stats} />
 
         <Section id="about" index="01" title="About">
           <div className="space-y-5 text-[1.0625rem] leading-[1.75] text-fg/85">

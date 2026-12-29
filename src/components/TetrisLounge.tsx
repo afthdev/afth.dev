@@ -8,6 +8,46 @@ const CELL = 28;
 const BOARD_W = COLS * CELL;
 const BOARD_H = ROWS * CELL;
 const STORAGE_KEY = "afth-tetris-best-v1";
+const LINES_PER_LEVEL = 10;
+const MAX_START_LEVEL = 12;
+const MAX_LOCK_RESETS = 12;
+
+// Classic progressive gravity curve (seconds per row) modeled after classic NES / Marathon Tetris
+const LEVEL_GRAVITY_SECONDS = [
+  0.72,  // Lv 1  (1.0x)
+  0.52,  // Lv 2  (1.4x)
+  0.38,  // Lv 3  (1.9x)
+  0.27,  // Lv 4  (2.7x)
+  0.19,  // Lv 5  (3.8x)
+  0.135, // Lv 6  (5.3x)
+  0.095, // Lv 7  (7.6x)
+  0.068, // Lv 8  (10.6x)
+  0.048, // Lv 9  (15.0x)
+  0.034, // Lv 10 (21.2x)
+  0.024, // Lv 11 (30.0x)
+  0.017, // Lv 12 (42.4x — ~60Hz 1G)
+  0.012, // Lv 13 (60.0x)
+  0.009, // Lv 14 (80.0x)
+  0.007, // Lv 15+ (killscreen)
+] as const;
+
+function getGravityInterval(level: number): number {
+  const idx = Math.max(0, Math.min(level - 1, LEVEL_GRAVITY_SECONDS.length - 1));
+  return LEVEL_GRAVITY_SECONDS[idx];
+}
+
+function getLockDelay(level: number): number {
+  // Comfortably responsive early on, tightening progressively at high speeds
+  return Math.max(0.24, 0.46 - Math.max(0, level - 1) * 0.016);
+}
+
+function formatSpeedMultiplier(level: number): string {
+  const base = LEVEL_GRAVITY_SECONDS[0];
+  const current = getGravityInterval(level);
+  const ratio = base / current;
+  if (ratio >= 10) return `${Math.round(ratio)}x`;
+  return `${ratio.toFixed(1)}x`;
+}
 
 type PieceType = "I" | "O" | "T" | "S" | "Z" | "J" | "L";
 type GameStatus = "idle" | "playing" | "paused" | "gameover";
@@ -221,7 +261,7 @@ const WALL_KICKS_I: [number, number][] = [
 ];
 
 const IDLE_QUIPS = [
-  "Bored reading bullet points? Stack a few lines.",
+  "Classic speed curve — pieces accelerate every 10 lines.",
   "Built with 7-bag SRS kicks, ghost preview, and Web Audio.",
   "Take a 2-minute break — your high score saves locally.",
 ];
@@ -370,6 +410,11 @@ class ArcadeAudio {
     notes.forEach((n, idx) => this.tone(n, 0.14, "triangle", 0.075, idx * 0.055));
   }
 
+  levelUp() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+    notes.forEach((n, idx) => this.tone(n, 0.13, "triangle", 0.07, idx * 0.05));
+  }
+
   gameOver() {
     this.tone(310, 0.14, "sawtooth", 0.045, 0);
     this.tone(240, 0.18, "sawtooth", 0.04, 0.12);
@@ -447,18 +492,24 @@ function MiniPiecePreview({ type, dimmed = false }: { type: PieceType | null; di
 export default function TetrisLounge() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<ArcadeAudio | null>(null);
+  const calloutTimerRef = useRef<number | null>(null);
 
   const [status, setStatus] = useState<GameStatus>("idle");
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0);
   const [lines, setLines] = useState(0);
   const [level, setLevel] = useState(1);
+  const [startLevel, setStartLevel] = useState(1);
   const [combo, setCombo] = useState(0);
   const [holdPiece, setHoldPiece] = useState<PieceType | null>(null);
   const [holdLocked, setHoldLocked] = useState(false);
   const [nextQueue, setNextQueue] = useState<PieceType[]>(["T", "L", "I"]);
   const [soundOn, setSoundOn] = useState(true);
-  const [callout, setCallout] = useState<{ text: string; key: number } | null>(null);
+  const [callout, setCallout] = useState<{
+    text: string;
+    key: number;
+    highlight?: boolean;
+  } | null>(null);
   const [quipIdx, setQuipIdx] = useState(0);
 
   // Mutable high-frequency game engine state (zero 60fps React re-renders!)
@@ -474,11 +525,15 @@ export default function TetrisLounge() {
     best: number;
     lines: number;
     level: number;
+    startLevel: number;
     combo: number;
     dropAcc: number;
     lockAcc: number;
+    lockResets: number;
+    lowestY: number;
     flashRows: number[];
     flashTimer: number;
+    levelFlashTimer: number;
     shakeY: number;
     particles: DustParticle[];
     reducedMotion: boolean;
@@ -494,11 +549,15 @@ export default function TetrisLounge() {
     best: 0,
     lines: 0,
     level: 1,
+    startLevel: 1,
     combo: -1,
     dropAcc: 0,
     lockAcc: 0,
+    lockResets: 0,
+    lowestY: -2,
     flashRows: [],
     flashTimer: 0,
+    levelFlashTimer: 0,
     shakeY: 0,
     particles: [],
     reducedMotion: false,
@@ -514,6 +573,11 @@ export default function TetrisLounge() {
         "(prefers-reduced-motion: reduce)",
       ).matches;
     }
+    return () => {
+      if (calloutTimerRef.current !== null) {
+        window.clearTimeout(calloutTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -522,8 +586,27 @@ export default function TetrisLounge() {
     }
   }, [soundOn]);
 
-  const showCallout = useCallback((text: string) => {
-    setCallout({ text, key: Date.now() + Math.random() });
+  const showCallout = useCallback((text: string, highlight = false) => {
+    if (calloutTimerRef.current !== null) {
+      window.clearTimeout(calloutTimerRef.current);
+    }
+    setCallout({ text, key: Date.now() + Math.random(), highlight });
+    calloutTimerRef.current = window.setTimeout(() => {
+      setCallout(null);
+      calloutTimerRef.current = null;
+    }, highlight ? 2100 : 1500);
+  }, []);
+
+  const adjustStartLevel = useCallback((delta: number) => {
+    setStartLevel((prev) => {
+      const next = Math.max(1, Math.min(MAX_START_LEVEL, prev + delta));
+      engineRef.current.startLevel = next;
+      if (engineRef.current.status === "idle") {
+        engineRef.current.level = next;
+        setLevel(next);
+      }
+      return next;
+    });
   }, []);
 
   const pullNextFromQueue = useCallback((): PieceType => {
@@ -592,6 +675,8 @@ export default function TetrisLounge() {
       eng.active = next;
       eng.dropAcc = 0;
       eng.lockAcc = 0;
+      eng.lockResets = 0;
+      eng.lowestY = next.y;
     },
     [pullNextFromQueue, showCallout],
   );
@@ -640,19 +725,24 @@ export default function TetrisLounge() {
         eng.score += basePoints * eng.level + comboBonus;
         eng.lines += fullRows.length;
 
-        const nextLevel = Math.floor(eng.lines / 10) + 1;
+        const nextLevel = eng.startLevel + Math.floor(eng.lines / LINES_PER_LEVEL);
         const leveledUp = nextLevel > eng.level;
         eng.level = nextLevel;
 
-        audioRef.current?.clear(fullRows.length);
+        if (leveledUp) {
+          eng.levelFlashTimer = eng.reducedMotion ? 0 : 0.55;
+          audioRef.current?.levelUp();
+        } else {
+          audioRef.current?.clear(fullRows.length);
+        }
+
         const clearWord = CLEAR_LABELS[fullRows.length] ?? "CLEAR!";
-        const suffix =
-          eng.combo >= 1
-            ? ` · ${eng.combo + 1}x COMBO`
-            : leveledUp
-              ? ` · LVL ${nextLevel}`
-              : "";
-        showCallout(`${clearWord}${suffix}`);
+        const calloutText = leveledUp
+          ? `SPEED UP · LVL ${String(nextLevel).padStart(2, "0")} (${formatSpeedMultiplier(nextLevel)})`
+          : eng.combo >= 1
+            ? `${clearWord} · ${eng.combo + 1}x COMBO`
+            : clearWord;
+        showCallout(calloutText, leveledUp);
         syncScoreState();
 
         // Clear rows after brief visual flash
@@ -675,12 +765,15 @@ export default function TetrisLounge() {
     eng.holdUsed = false;
     eng.score = 0;
     eng.lines = 0;
-    eng.level = 1;
+    eng.level = eng.startLevel;
     eng.combo = -1;
     eng.dropAcc = 0;
     eng.lockAcc = 0;
+    eng.lockResets = 0;
+    eng.lowestY = -2;
     eng.flashRows = [];
     eng.flashTimer = 0;
+    eng.levelFlashTimer = 0;
     eng.particles = [];
     eng.status = "playing";
 
@@ -688,7 +781,7 @@ export default function TetrisLounge() {
     setHoldLocked(false);
     setScore(0);
     setLines(0);
-    setLevel(1);
+    setLevel(eng.startLevel);
     setCombo(0);
     setStatus("playing");
     setQuipIdx((i) => (i + 1) % IDLE_QUIPS.length);
@@ -713,7 +806,14 @@ export default function TetrisLounge() {
     if (eng.status !== "playing" || !eng.active) return;
     if (!collides(eng.board, eng.active, dx, 0)) {
       eng.active.x += dx;
-      eng.lockAcc = Math.max(0, eng.lockAcc - 0.14);
+      if (collides(eng.board, eng.active, 0, 1)) {
+        if (eng.lockResets < MAX_LOCK_RESETS) {
+          eng.lockResets += 1;
+          eng.lockAcc = 0;
+        }
+      } else {
+        eng.lockAcc = 0;
+      }
       audioRef.current?.move();
     }
   }, []);
@@ -723,6 +823,10 @@ export default function TetrisLounge() {
     if (eng.status !== "playing" || !eng.active) return;
     if (!collides(eng.board, eng.active, 0, 1)) {
       eng.active.y += 1;
+      if (eng.active.y > eng.lowestY) {
+        eng.lowestY = eng.active.y;
+        eng.lockResets = 0;
+      }
       eng.score += 1;
       eng.dropAcc = 0;
       syncScoreState();
@@ -754,7 +858,18 @@ export default function TetrisLounge() {
         eng.active.x += kx;
         eng.active.y += ky;
         eng.active.rotation = nextRot;
-        eng.lockAcc = Math.max(0, eng.lockAcc - 0.15);
+        if (eng.active.y > eng.lowestY) {
+          eng.lowestY = eng.active.y;
+          eng.lockResets = 0;
+        }
+        if (collides(eng.board, eng.active, 0, 1)) {
+          if (eng.lockResets < MAX_LOCK_RESETS) {
+            eng.lockResets += 1;
+            eng.lockAcc = 0;
+          }
+        } else {
+          eng.lockAcc = 0;
+        }
         audioRef.current?.rotate();
         return;
       }
@@ -937,23 +1052,38 @@ export default function TetrisLounge() {
             spawnNextPiece();
           }
         } else if (eng.active) {
-          const gravityInterval = Math.max(0.085, 0.78 * Math.pow(0.84, eng.level - 1));
+          const gravityInterval = getGravityInterval(eng.level);
+          const lockDelay = getLockDelay(eng.level);
           const touching = collides(eng.board, eng.active, 0, 1);
 
           if (touching) {
+            eng.dropAcc = 0;
             eng.lockAcc += dt;
-            if (eng.lockAcc >= 0.44) {
+            if (eng.lockAcc >= lockDelay) {
               lockActivePiece(false);
             }
           } else {
             eng.lockAcc = 0;
             eng.dropAcc += dt;
-            if (eng.dropAcc >= gravityInterval) {
+            while (eng.dropAcc >= gravityInterval) {
               eng.dropAcc -= gravityInterval;
-              eng.active.y += 1;
+              if (!collides(eng.board, eng.active, 0, 1)) {
+                eng.active.y += 1;
+                if (eng.active.y > eng.lowestY) {
+                  eng.lowestY = eng.active.y;
+                  eng.lockResets = 0;
+                }
+              } else {
+                eng.dropAcc = 0;
+                break;
+              }
             }
           }
         }
+      }
+
+      if (eng.levelFlashTimer > 0) {
+        eng.levelFlashTimer = Math.max(0, eng.levelFlashTimer - dt);
       }
 
       // Decay drop shake & particles
@@ -1048,6 +1178,18 @@ export default function TetrisLounge() {
         ctx.restore();
       }
 
+      // Subtle accent pulse around the playfield on classic level speed-up
+      if (eng.levelFlashTimer > 0) {
+        const pulse = eng.levelFlashTimer / 0.55;
+        ctx.save();
+        ctx.strokeStyle = isDark
+          ? `rgba(227, 155, 127, ${(pulse * 0.75).toFixed(3)})`
+          : `rgba(163, 80, 47, ${(pulse * 0.75).toFixed(3)})`;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(2, 2, BOARD_W - 4, BOARD_H - 4);
+        ctx.restore();
+      }
+
       ctx.restore();
       rafId = window.requestAnimationFrame(tick);
     };
@@ -1055,6 +1197,11 @@ export default function TetrisLounge() {
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
   }, [lockActivePiece, spawnNextPiece]);
+
+  const displayLevel = status === "idle" ? startLevel : level;
+  const linesInLevel = lines % LINES_PER_LEVEL;
+  const linesToNext = LINES_PER_LEVEL - linesInLevel;
+  const speedLabel = formatSpeedMultiplier(displayLevel);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-bg">
@@ -1115,15 +1262,21 @@ export default function TetrisLounge() {
               aria-label="Interactive Tetris game board"
             />
 
-            {/* Floating line-clear / combo callout */}
+            {/* Floating line-clear / combo / speed-up callout */}
             {callout && status === "playing" && (
               <div
                 key={callout.key}
                 role="status"
                 aria-live="polite"
-                className="pointer-events-none absolute inset-x-3 top-4 flex justify-center"
+                className="pointer-events-none absolute inset-x-3 top-4 flex justify-center motion-safe:animate-[rise-in_0.25s_cubic-bezier(0.16,1,0.3,1)_both]"
               >
-                <span className="rounded-full border border-line bg-bg/92 px-3.5 py-1 font-mono text-[0.6875rem] font-semibold tracking-[0.12em] uppercase text-accent shadow-sm backdrop-blur-md">
+                <span
+                  className={`rounded-full border px-3.5 py-1 font-mono text-[0.6875rem] font-semibold tracking-[0.12em] uppercase shadow-sm backdrop-blur-md ${
+                    callout.highlight
+                      ? "border-accent bg-accent text-bg"
+                      : "border-line bg-bg/92 text-accent"
+                  }`}
+                >
                   {callout.text}
                 </span>
               </div>
@@ -1148,15 +1301,49 @@ export default function TetrisLounge() {
                       : `${score.toLocaleString()} pts`}
                 </h3>
 
-                <p className="mt-2 max-w-[14rem] text-xs leading-relaxed text-muted">
+                <p className="mt-2 max-w-[14.5rem] text-xs leading-relaxed text-muted">
                   {status === "idle"
-                    ? "Clear a few lines right here. Arrow keys or WASD, Space to hard drop, C to hold."
+                    ? "Classic escalating speed every 10 lines. Arrows or WASD, Space to hard drop, C to hold."
                     : status === "paused"
                       ? "Press P or Resume whenever you're ready to keep stacking."
                       : score > 0 && score >= bestScore
-                        ? "New personal best! Solid stack discipline."
-                        : `Cleared ${lines} ${lines === 1 ? "line" : "lines"} · Best ${bestScore.toLocaleString()}`}
+                        ? `New personal best at Level ${String(level).padStart(2, "0")}! Solid stack discipline.`
+                        : `Reached Lv ${String(level).padStart(2, "0")} · ${lines} ${lines === 1 ? "line" : "lines"} · Best ${bestScore.toLocaleString()}`}
                 </p>
+
+                {status !== "paused" && (
+                  <div className="mt-4 flex items-center gap-2.5">
+                    <span className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
+                      Start Lv
+                    </span>
+                    <div className="inline-flex items-center rounded-full border border-line bg-bg/90 p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => adjustStartLevel(-1)}
+                        disabled={startLevel <= 1}
+                        aria-label="Decrease starting level"
+                        className="grid h-6 w-6 place-items-center rounded-full font-mono text-xs text-muted transition-colors hover:bg-fg/5 hover:text-fg disabled:opacity-35"
+                      >
+                        −
+                      </button>
+                      <span className="min-w-[4.75rem] px-1.5 text-center font-mono text-[0.6875rem] font-medium tabular-nums text-fg">
+                        {String(startLevel).padStart(2, "0")}
+                        <span className="ml-1.5 text-[0.6rem] text-accent">
+                          {formatSpeedMultiplier(startLevel)}
+                        </span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => adjustStartLevel(1)}
+                        disabled={startLevel >= MAX_START_LEVEL}
+                        aria-label="Increase starting level"
+                        className="grid h-6 w-6 place-items-center rounded-full font-mono text-xs text-muted transition-colors hover:bg-fg/5 hover:text-fg disabled:opacity-35"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 <button
                   type="button"
@@ -1255,19 +1442,47 @@ export default function TetrisLounge() {
               </dd>
             </div>
             <div className="rounded-xl border border-line px-4 py-3">
-              <dt className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
-                Level
+              <dt className="flex items-center justify-between gap-2 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
+                <span>Level</span>
+                <span
+                  className={`tracking-[0.06em] normal-case tabular-nums ${
+                    displayLevel >= 5 ? "text-accent" : "text-muted"
+                  }`}
+                >
+                  {speedLabel}
+                </span>
               </dt>
-              <dd className="mt-1 font-mono text-lg font-medium tabular-nums">
-                {String(level).padStart(2, "0")}
+              <dd className="mt-1">
+                <div className="font-mono text-lg font-medium tabular-nums">
+                  {String(displayLevel).padStart(2, "0")}
+                </div>
+                <div
+                  className="mt-2 h-1 w-full overflow-hidden rounded-full bg-line"
+                  aria-hidden="true"
+                >
+                  <div
+                    className="h-full rounded-full bg-accent transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                    style={{ width: `${(linesInLevel / LINES_PER_LEVEL) * 100}%` }}
+                  />
+                </div>
               </dd>
             </div>
             <div className="rounded-xl border border-line px-4 py-3">
-              <dt className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
-                Lines {combo >= 1 ? `· ${combo + 1}x` : ""}
+              <dt className="flex items-center justify-between gap-2 font-mono text-[0.625rem] tracking-[0.14em] uppercase text-muted">
+                <span>Lines</span>
+                {combo >= 1 ? (
+                  <span className="tracking-[0.06em] normal-case text-accent tabular-nums">
+                    {combo + 1}x
+                  </span>
+                ) : null}
               </dt>
-              <dd className="mt-1 font-mono text-lg font-medium tabular-nums">
-                {lines}
+              <dd className="mt-1">
+                <div className="font-mono text-lg font-medium tabular-nums">
+                  {lines}
+                </div>
+                <p className="mt-1.5 font-mono text-[0.6rem] tracking-[0.06em] text-muted tabular-nums">
+                  {linesToNext} to Lv {String(displayLevel + 1).padStart(2, "0")}
+                </p>
               </dd>
             </div>
           </dl>
