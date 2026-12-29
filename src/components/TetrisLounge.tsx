@@ -1081,23 +1081,25 @@ export default function TetrisLounge() {
             {soundOn ? "SFX On" : "SFX Off"}
           </button>
 
-          {(status === "playing" || status === "paused") && (
+          {status === "playing" && (
             <button
               type="button"
               onClick={togglePause}
               className="rounded-full border border-line px-3 py-1 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-muted transition-colors hover:border-fg/30 hover:text-fg"
             >
-              {status === "paused" ? "Resume" : "Pause"}
+              Pause
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={startNewGame}
-            className="rounded-full bg-fg px-3.5 py-1 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-bg transition-opacity hover:opacity-85"
-          >
-            {status === "idle" ? "Start" : "Restart"}
-          </button>
+          {(status === "playing" || status === "paused") && (
+            <button
+              type="button"
+              onClick={startNewGame}
+              className="rounded-full bg-fg px-3.5 py-1 font-mono text-[0.625rem] tracking-[0.12em] uppercase text-bg transition-opacity hover:opacity-85"
+            >
+              Restart
+            </button>
+          )}
         </div>
       </div>
 

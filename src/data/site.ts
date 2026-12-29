@@ -279,17 +279,17 @@ export const featuredProjects: FeaturedProject[] = [
     year: "2026",
     category: "3D Interactive Anatomy Atlas",
     summary:
-      "Lifelike interactive 3D human anatomy atlas with sculpted male/female models, living physiological animations, and linked symptoms.",
+      "Lifelike interactive 3D ecorché human anatomy atlas with striated muscles, sculpted organs, silky physiological flows, and linked symptoms.",
     description:
-      "Installable Progressive Web App for exploring 77 anatomical structures and 45 linked symptoms across 10 body layers. Upgraded with procedural human skin micro-textures, sculpted facial landmarks, blinking eyelids, synchronized chest/diaphragm breathing, animated hemodynamic blood flow & neural impulses, and a live Rest/Active ECG vitals telemetry HUD.",
+      "Installable Progressive Web App for exploring 77 anatomical structures and 45 linked symptoms across 10 body layers. Features anatomically sculpted male and female models with striated tendon-tipped muscles, 3D-sculpted cerebral gyri, lobulated lungs, haustral intestines, phase-continuous cardiac/respiratory/peristaltic motion, tangent-aligned arterial/venous/neural flow streams, and a live Rest/Active ECG vitals HUD.",
     highlights: [
-      "Sculpted 3D male and female human models with realistic Surface view, micro-textured skin, blinking eyes, and soft studio shadows",
-      "Live physiological animations — cardiac lub-dub, lung/diaphragm/ribcage breathing, arterial & venous blood flow, and neural impulses",
-      "Real-time ECG Vitals HUD (Rest 72 BPM / Active 118 BPM), 7 layer presets, and bilingual EN/ID directory",
+      "Ecorché-grade 3D male & female models with striated myofibril muscles, glistening tendons, flattened ribbon ribs, and lifelike Surface view",
+      "Phase-continuous organ & body flow animations — Wiggers cardiac systole, asymmetric cascading breathing, liver/visceral peristalsis, and streamlined blood & nerve pulses",
+      "Real-time ECG Vitals HUD (Rest 72 BPM / Active 118 BPM), 7 layer presets, and searchable bilingual EN/ID directory",
     ],
     previewImage: "/projects/humanitor.png",
     previewAlt:
-      "Humanitor web app preview showing the upgraded realistic 3D human model on an architectural studio pedestal, live ECG vitals HUD, and searchable anatomy directory",
+      "Humanitor web app preview showing the anatomically realistic 3D human ecorché model with striated muscles, detailed organs, live ECG vitals HUD, and searchable anatomy directory",
     tags: ["Three.js 3D", "Live Vitals", "PWA", "Bilingual"],
   },
   {
@@ -402,5 +402,4 @@ export const nav = [
   { label: "Skills", href: "/#skills" },
   { label: "Work", href: "/#work" },
   { label: "Project", href: "/project" },
-  { label: "Play", href: "/#play" },
 ];

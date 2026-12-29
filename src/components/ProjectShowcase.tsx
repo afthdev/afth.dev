@@ -151,23 +151,14 @@ export default function ProjectShowcase({
                     ))}
                   </ul>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveIndex(index)}
-                      className="rounded-full border border-line px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-fg/30 hover:text-fg"
-                    >
-                      Preview
-                    </button>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full bg-fg px-4 py-1.5 text-xs font-medium text-bg transition-opacity hover:opacity-85"
-                    >
-                      Visit live ↗
-                    </a>
-                  </div>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-fg px-4 py-1.5 text-xs font-medium text-bg transition-opacity hover:opacity-85"
+                  >
+                    Visit live ↗
+                  </a>
                 </div>
               </div>
             </article>
