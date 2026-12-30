@@ -57,7 +57,7 @@ export default function ExperienceItem({ role }: { role: Role }) {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="mt-4 font-mono text-[0.6875rem] tracking-[0.12em] text-muted uppercase transition-colors hover:text-accent"
+            className="mt-4 cursor-pointer py-1 font-mono text-[0.6875rem] tracking-[0.12em] text-muted uppercase transition-colors hover:text-accent"
           >
             {open ? "− Show less" : `+ Show ${hidden} more`}
           </button>

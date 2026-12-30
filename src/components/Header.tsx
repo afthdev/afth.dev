@@ -9,15 +9,15 @@ export default function Header({
 }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[60rem] items-center justify-between px-6 sm:px-10">
+      <div className="mx-auto flex h-16 max-w-[60rem] items-center justify-between gap-2 px-4 sm:px-10">
         <Link
           href={active === "home" ? "#top" : "/"}
-          className="group flex items-center gap-2.5"
+          className="group flex shrink-0 items-center gap-2 sm:gap-2.5"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-full border border-line font-mono text-[0.625rem] tracking-tight transition-colors group-hover:border-accent group-hover:text-accent">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line font-mono text-[0.625rem] tracking-tight transition-colors group-hover:border-accent group-hover:text-accent">
             {site.initials}
           </span>
-          <span className="text-sm font-medium tracking-tight">
+          <span className="whitespace-nowrap text-sm font-medium tracking-tight">
             {site.shortName}
           </span>
         </Link>
@@ -59,7 +59,7 @@ export default function Header({
             href="/cv"
             aria-label="Résumé / CV"
             title="Résumé / CV"
-            className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+            className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent sm:h-9 sm:w-9"
           >
             <svg
               aria-hidden="true"
@@ -84,7 +84,7 @@ export default function Header({
             href="/play"
             aria-label="Play Tetris"
             title="Play Tetris"
-            className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+            className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent sm:h-9 sm:w-9"
           >
             <svg
               aria-hidden="true"

@@ -288,13 +288,13 @@ export const featuredProjects: FeaturedProject[] = [
     year: "2026",
     category: "3D Interactive Web App",
     summary:
-      "Mobile-first 3D Rubik's Cube scanner, solver, and speedcubing timer.",
+      "Mobile-first 3D Rubik's Cube scanner, solver, algorithm trainer, and speedcubing timer.",
     description:
-      "Interactive 3D cube simulator supporting 2×2 through 5×5 puzzles. Features camera OCR sticker scanning or manual face painting, scramble and twist controls, and step-by-step 3D solving guidance.",
+      "Interactive 3D cube simulator supporting 2×2 through 5×5 puzzles. Features camera OCR sticker scanning, a zoomed single-face sticker editor, interactive 3D scramble and twist controls, algorithm practice drills, a WCA speedcubing timer, and step-by-step 3D solving guidance.",
     highlights: [
-      "Supports 2×2, 3×3, 4×4, and 5×5 cube sizes",
-      "Camera OCR face scanning and manual sticker input",
-      "Interactive 3D cube inspection with Scramble & Twist controls",
+      "Supports 2×2, 3×3, 4×4, and 5×5 cubes with camera OCR scanning and zoomed single-face editing",
+      "Interactive 3D cube player with step-by-step solver, Scramble & Twist controls, and algorithm trainer",
+      "Built-in speedcubing timer with solve history, +2/DNF penalties, and dark/light themes",
     ],
     previewImage: "/projects/playrubik.png",
     previewAlt:
@@ -330,18 +330,18 @@ export const featuredProjects: FeaturedProject[] = [
     year: "2026",
     category: "AI Vision Web App",
     summary:
-      "Browser-based cat breed and coat identifier with a personal library.",
+      "Browser-based AI cat breed and coat identifier with smart camera capture and a personal library.",
     description:
-      "Camera and photo upload identifier that recognizes cat breeds and coat types in seconds using client-side ML inference, letting users save spotted cats into a personal collection.",
+      "Camera and photo upload identifier that recognizes 32 cat breeds, coat patterns, and white-balanced coat colors using client-side CLIP vision inference. Pairs 3-frame sharpest micro-burst capture, live viewfinder zoom and torch controls, 5-view test-time augmentation, and temporal frame smoothing with a local saved collection.",
     highlights: [
-      "Instant identification from live camera or uploaded photos",
-      "Detects both cat breed and coat pattern",
-      "Personal saved library stored right in the browser",
+      "Smart camera scanner with 3-frame sharpness burst, 1×–2× zoom, torch toggle, and live temporal smoothing",
+      "5-view test-time augmentation fused with white-balanced coat color profiling across 32 breeds",
+      "Personal saved cat library stored directly in the browser",
     ],
     previewImage: "/projects/catscan.png",
     previewAlt:
       "CATscan web app preview showing camera and photo upload controls for cat breed identification",
-    tags: ["React", "Computer Vision", "WebAssembly", "Camera"],
+    tags: ["React", "CLIP Vision", "WebAssembly", "Camera"],
   },
   {
     slug: "ilcode",
@@ -372,18 +372,18 @@ export const featuredProjects: FeaturedProject[] = [
     year: "2026",
     category: "Daily Brain Training",
     summary:
-      "Editorial minimalist daily brain training with 12 animated vector mini-games across six cognitive domains.",
+      "Editorial minimalist daily brain training with 122 interactive cognitive mini-games across six domains.",
     description:
-      "Redesigned Progressive Web App pairing warm editorial typography with bespoke animated vector game artwork across Memory, Math, Focus, Logic, Speed, and Language. Features curated 6-game daily circuits, interactive radar and trend charts, tactile feedback, synthesized sound cues, and WCAG AA light & dark themes.",
+      "Offline-ready Progressive Web App pairing warm editorial typography with 122 interactive cognitive mini-games across Memory, Math, Focus, Logic, Speed, and Language. Features curated 6-game daily circuits, interactive radar and trend charts, tactile feedback, synthesized sound cues, and WCAG AA light & dark themes.",
     highlights: [
-      "12 cognitive mini-games with custom animated geometric vector artwork and tactile interaction",
+      "122 interactive cognitive mini-games with bespoke vector artwork and tactile interaction",
       "Curated 6-category daily circuit with visual constellation tracker, streaks, and Total Brain Score",
-      "Interactive Radar & Daily Category charts (7D, 14D, 30D) with full offline support",
+      "Accessible interactive Radar & Daily Category charts (7D, 14D, 30D) with full offline PWA support",
     ],
     previewImage: "/projects/memo-it.png",
     previewAlt:
       "Memo-It web app preview showing the redesigned warm editorial Today's Mind Workout hero, daily constellation, and animated vector game cards",
-    tags: ["Web App", "Editorial UI", "Vector Games", "Charts"],
+    tags: ["Web App", "Editorial UI", "122 Games", "Charts"],
   },
   {
     slug: "humanitor",
@@ -393,18 +393,18 @@ export const featuredProjects: FeaturedProject[] = [
     year: "2026",
     category: "3D Interactive Anatomy Atlas",
     summary:
-      "Lifelike interactive 3D ecorché human anatomy atlas with striated muscles, sculpted organs, silky physiological flows, and linked symptoms.",
+      "Photorealistic interactive 3D human anatomy atlas powered by medically accurate BodyParts3D & HuBMAP models, PBR tissue shading, and linked symptoms.",
     description:
-      "Installable Progressive Web App for exploring 77 anatomical structures and 45 linked symptoms across 10 body layers. Features anatomically sculpted male and female models with striated tendon-tipped muscles, 3D-sculpted cerebral gyri, lobulated lungs, haustral intestines, phase-continuous cardiac/respiratory/peristaltic motion, tangent-aligned arterial/venous/neural flow streams, and a live Rest/Active ECG vitals HUD.",
+      "Installable Progressive Web App for exploring 77 male and 78 female anatomical structures and 46 linked symptoms across 10 body layers. Renders high-detail medically accurate 3D GLB anatomy with layer-specific MeshPhysicalMaterial tissue shading (wet serous organs, striated fascia muscles, porous bone, velvety skin), Studio Softbox HDRI lighting, ACES filmic tone mapping, translucent-aware GTAO depth, physiological animations, and a live Rest/Active ECG vitals HUD.",
     highlights: [
-      "Ecorché-grade 3D male & female models with striated myofibril muscles, glistening tendons, flattened ribbon ribs, and lifelike Surface view",
-      "Phase-continuous organ & body flow animations — Wiggers cardiac systole, asymmetric cascading breathing, liver/visceral peristalsis, and streamlined blood & nerve pulses",
-      "Real-time ECG Vitals HUD (Rest 72 BPM / Active 118 BPM), 7 layer presets, and searchable bilingual EN/ID directory",
+      "Medically accurate male & female 3D GLB anatomy (BodyParts3D & HuBMAP) with PBR normal/roughness maps, Studio Softbox HDRI, and GTAO depth",
+      "Phase-continuous organ & body flow animations — Wiggers cardiac systole, cascading breathing, visceral peristalsis, and arterial, venous & neural streamlines",
+      "Real-time ECG Vitals HUD (Rest 72 BPM / Active 118 BPM), 7 layer presets, 3D part focus, and searchable bilingual EN/ID directory",
     ],
     previewImage: "/projects/humanitor.png",
     previewAlt:
-      "Humanitor web app preview showing the anatomically realistic 3D human ecorché model with striated muscles, detailed organs, live ECG vitals HUD, and searchable anatomy directory",
-    tags: ["Three.js 3D", "Live Vitals", "Web App", "Bilingual"],
+      "Humanitor web app preview showing the photorealistic 3D human anatomy model with medically accurate organs, muscles, vessels, live ECG vitals HUD, and searchable anatomy directory",
+    tags: ["Three.js PBR", "3D GLB Atlas", "Live Vitals", "Bilingual"],
   },
   {
     slug: "langlen",
