@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import Reveal from "@/components/Reveal";
+import ScrollToTopOnMount from "@/components/ScrollToTopOnMount";
 import Section from "@/components/Section";
 import { featuredProjects, projects, site } from "@/data/site";
 
@@ -17,6 +18,7 @@ export default function ProjectPage() {
 
   return (
     <>
+      <ScrollToTopOnMount route="/project" />
       <Header active="project" />
 
       <main id="top">
@@ -48,11 +50,17 @@ export default function ProjectPage() {
           </section>
         </div>
 
-        <Section id="featured" index="01" title="Live Apps">
-          <ProjectShowcase items={featuredProjects} />
-        </Section>
+        <section
+          id="featured"
+          aria-label="Live web applications"
+          className="relative before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0"
+        >
+          <div className="mx-auto max-w-[60rem] px-6 py-14 sm:px-10 sm:py-20">
+            <ProjectShowcase items={featuredProjects} />
+          </div>
+        </section>
 
-        <Section id="earlier" index="02" title="Earlier">
+        <Section id="earlier" index="01" title="Earlier">
           <div className="grid gap-px bg-line sm:grid-cols-2">
             {projects.map((project) => (
               <div

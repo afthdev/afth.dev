@@ -36,9 +36,9 @@ export default function Home() {
 
               <Reveal>
                 <h1 className="mt-7 font-display text-[clamp(2.9rem,9.2vw,7.5rem)] leading-[0.88] tracking-[-0.015em]">
-                  Akbar Maulana
+                  <span className="italic text-muted">Akbar</span> Maulana
                   <br />
-                  <span className="italic text-muted">Alfatih</span>
+                  Alfatih
                 </h1>
               </Reveal>
 

@@ -33,21 +33,30 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
+              display: "flex",
               fontSize: 96,
               lineHeight: 1.02,
               letterSpacing: -2,
               fontWeight: 500,
             }}
           >
-            Akbar Maulana
+            <span
+              style={{
+                color: "#a3502f",
+                fontStyle: "italic",
+                marginRight: 24,
+              }}
+            >
+              Akbar
+            </span>
+            <span>Maulana</span>
           </div>
           <div
             style={{
               fontSize: 96,
               lineHeight: 1.02,
               letterSpacing: -2,
-              color: "#a3502f",
-              fontStyle: "italic",
+              fontWeight: 500,
             }}
           >
             Alfatih
