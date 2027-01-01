@@ -254,15 +254,6 @@
   }
 }
 
-@keyframes show-more-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 @keyframes show-more-text-shimmer {
   from {
     background-position: 200% 50%;
@@ -309,12 +300,13 @@
 .show-more-shimmer {
   background-image: linear-gradient(
     105deg,
-    var(--fg) 0%,
-    var(--fg) 32%,
-    var(--accent) 48%,
-    color-mix(in srgb, var(--accent) 55%, var(--fg)) 55%,
-    var(--fg) 68%,
-    var(--fg) 100%
+    var(--muted) 0%,
+    var(--muted) 30%,
+    var(--fg) 44%,
+    var(--accent) 52%,
+    var(--fg) 60%,
+    var(--muted) 74%,
+    var(--muted) 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -326,9 +318,9 @@
   background-image: linear-gradient(
     105deg,
     var(--accent) 0%,
-    var(--accent) 30%,
-    var(--fg) 48%,
-    var(--accent) 66%,
+    var(--accent) 32%,
+    var(--fg) 50%,
+    var(--accent) 68%,
     var(--accent) 100%
   );
 }
@@ -367,17 +359,8 @@
     animation: show-more-bar-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
-  .show-more-marquee-track {
-    animation: show-more-marquee 24s linear infinite;
-    will-change: transform;
-  }
-
-  .group\/flow:focus-visible .show-more-marquee-track {
-    animation-play-state: paused;
-  }
-
   .show-more-shimmer {
-    animation: show-more-text-shimmer 4.2s linear infinite;
+    animation: show-more-text-shimmer 3.4s linear infinite;
   }
 
   .show-more-arrow {
@@ -398,7 +381,7 @@
     background-image: none;
     -webkit-background-clip: border-box;
     background-clip: border-box;
-    color: var(--fg);
+    color: var(--muted);
   }
 
   .group\/flow:hover .show-more-shimmer {

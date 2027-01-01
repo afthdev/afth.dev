@@ -27,7 +27,6 @@ const COLLAPSE_DURATION_MS = 420;
 const TYPEWRITER_START_DELAY_MS = 130;
 const CLOSE_GRACE_MS = 130;
 const CLOSING_LAYER_MS = 260;
-const FLOW_REPEAT_INDICES = [0, 1, 2, 3] as const;
 
 type RevealMode = "pending" | "nav" | "tap";
 
@@ -604,7 +603,6 @@ function ExtraProjectBatch({
 function FlowingShowMoreControl({
   visibleCount,
   totalCount,
-  nextBatchCount,
   remainingCount,
   isCollapsing,
   hasEntered,
@@ -615,7 +613,6 @@ function FlowingShowMoreControl({
 }: {
   visibleCount: number;
   totalCount: number;
-  nextBatchCount: number;
   remainingCount: number;
   isCollapsing: boolean;
   hasEntered: boolean;
@@ -627,7 +624,6 @@ function FlowingShowMoreControl({
   const progressPercent = Math.min(100, (visibleCount / totalCount) * 100);
   const shownLabel = String(visibleCount).padStart(2, "0");
   const totalLabel = String(totalCount).padStart(2, "0");
-  const remainingLabel = String(remainingCount).padStart(2, "0");
 
   return (
     <div
@@ -638,101 +634,32 @@ function FlowingShowMoreControl({
       }`}
     >
       {remainingCount > 0 ? (
-        <button
-          key="show-more"
-          type="button"
-          onClick={onShowMore}
-          aria-expanded={visibleCount > INITIAL_VISIBLE_COUNT}
-          aria-controls={controlsId}
-          className="group/flow show-more-enter relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-line bg-fg/[0.015] py-5 text-left transition-[border-color,background-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-accent/45 hover:bg-accent/[0.035] hover:shadow-[0_14px_36px_-18px_rgba(163,80,47,0.26)] active:scale-[0.992] dark:bg-fg/[0.02] dark:hover:bg-accent/[0.05] dark:hover:shadow-[0_16px_42px_-16px_rgba(227,155,127,0.18)] sm:py-6"
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_130%_at_50%_50%,color-mix(in_srgb,var(--accent)_10%,transparent),transparent_72%)] opacity-0 transition-opacity duration-300 group-hover/flow:opacity-100"
-          />
-
-          <span className="sr-only">
-            Show more — reveal {nextBatchCount} more{" "}
-            {nextBatchCount === 1 ? "project" : "projects"} ({remainingCount}{" "}
-            remaining)
-          </span>
-
-          {/* Continuous flowing animated text stream */}
-          <span
-            aria-hidden="true"
-            className="relative flex w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)] motion-reduce:hidden"
+        <div key="show-more" className="show-more-enter flex justify-center">
+          <button
+            type="button"
+            onClick={onShowMore}
+            aria-expanded={visibleCount > INITIAL_VISIBLE_COUNT}
+            aria-controls={controlsId}
+            className="group/flow inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-line bg-bg px-5 py-2.5 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-muted transition-[border-color,color,background-color,transform] duration-250 hover:border-accent/45 hover:bg-accent/[0.03] hover:text-accent active:scale-[0.98]"
           >
-            <span className="show-more-marquee-track flex w-max shrink-0 items-center">
-              {[0, 1].map((trackCopy) => (
-                <span
-                  key={trackCopy}
-                  className="flex shrink-0 items-center gap-8 pr-8 sm:gap-10 sm:pr-10"
-                >
-                  {FLOW_REPEAT_INDICES.map((segmentIndex) => (
-                    <span
-                      key={segmentIndex}
-                      className="inline-flex shrink-0 items-center gap-4 sm:gap-5"
-                    >
-                      <span
-                        className={`show-more-shimmer font-display text-[1.65rem] leading-none tracking-[-0.01em] sm:text-[2rem] ${
-                          segmentIndex % 2 === 1 ? "italic" : ""
-                        }`}
-                      >
-                        Show more
-                      </span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent/65 transition-transform duration-300 group-hover/flow:scale-125 group-hover/flow:bg-accent" />
-                      <span className="font-mono text-[0.6875rem] tracking-[0.16em] uppercase text-muted transition-colors duration-300 group-hover/flow:text-fg/80">
-                        +{remainingLabel} more
-                      </span>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="show-more-arrow text-accent/80 transition-colors duration-300 group-hover/flow:text-accent"
-                      >
-                        <path d="M8 3v10" />
-                        <path d="m4.5 9.5 3.5 3.5 3.5-3.5" />
-                      </svg>
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
-          </span>
-
-          {/* Static centered fallback when prefers-reduced-motion is enabled */}
-          <span
-            aria-hidden="true"
-            className="hidden items-center justify-center gap-4 motion-reduce:flex"
-          >
-            <span className="show-more-shimmer font-display text-[1.65rem] leading-none tracking-[-0.01em] sm:text-[2rem]">
-              Show more
-            </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-accent/70" />
-            <span className="font-mono text-[0.6875rem] tracking-[0.16em] uppercase text-muted">
-              +{remainingLabel} more
-            </span>
             <svg
-              width="14"
-              height="14"
+              aria-hidden="true"
+              width="12"
+              height="12"
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-accent"
+              className="show-more-arrow text-accent/80 transition-[transform,color] duration-250 group-hover/flow:translate-y-0.5 group-hover/flow:text-accent motion-reduce:transition-none"
             >
               <path d="M8 3v10" />
               <path d="m4.5 9.5 3.5 3.5 3.5-3.5" />
             </svg>
-          </span>
-        </button>
+            <span className="show-more-shimmer">Show more</span>
+          </button>
+        </div>
       ) : (
         <div key="show-less" className="show-more-enter flex justify-center">
           <button
@@ -839,7 +766,6 @@ export default function ProjectShowcase({
   }, [items, visibleCount]);
 
   const remainingCount = Math.max(0, items.length - visibleCount);
-  const nextBatchCount = Math.min(LOAD_MORE_STEP, remainingCount);
   const hasMoreItems = items.length > INITIAL_VISIBLE_COUNT;
 
   // Choreographed reveal on first navigation into /project:
@@ -1191,7 +1117,6 @@ export default function ProjectShowcase({
           <FlowingShowMoreControl
             visibleCount={visibleCount}
             totalCount={items.length}
-            nextBatchCount={nextBatchCount}
             remainingCount={remainingCount}
             isCollapsing={isCollapsing}
             hasEntered={controlHasEntered}
