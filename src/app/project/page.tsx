@@ -53,7 +53,7 @@ export default function ProjectPage() {
         <section
           id="featured"
           aria-label="Live web applications"
-          className="relative z-20 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0"
+          className="project-section-divider relative z-20 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-line sm:before:inset-x-0"
         >
           <div className="mx-auto max-w-[60rem] px-6 py-14 sm:px-10 sm:py-20">
             <ProjectShowcase items={featuredProjects} />
